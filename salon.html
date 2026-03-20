@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière — Hair Salon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root {
+  --white:      #FDFCFA;
+  --off:        #F7F4F0;
+  --parchment:  #EDE8E0;
+  --greige:     #C4B9AE;
+  --greige-dk:  #9E9089;
+  --taupe:      #7A6E65;
+  --charcoal:   #2C2826;
+  --ink:        #1A1715;
+  --line:       #06C755;
+
+  --serif-en: 'Cormorant Garamond', Georgia, serif;
+  --serif-jp: 'Noto Serif JP', serif;
+  --sans-jp:  'Noto Sans JP', sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--serif-jp);
+  background: var(--white);
+  color: var(--charcoal);
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.en {
+  font-family: var(--serif-en);
+  letter-spacing: .08em;
+}
+
+.section-eyebrow {
+  font-family: var(--serif-en);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--greige-dk);
+  display: block;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: var(--serif-jp);
+  font-weight: 200;
+  font-size: clamp(24px, 6vw, 38px);
+  line-height: 1.5;
+  color: var(--ink);
+  letter-spacing: .05em;
+}
+
+.section-title em {
+  font-style: italic;
+  font-family: var(--serif-en);
+  font-size: 1.15em;
+  color: var(--greige-dk);
+}
+
+.thin-rule {
+  border: none;
+  border-top: 1px solid var(--parchment);
+  margin: 0;
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .9s var(--ease-out), transform .9s var(--ease-out);
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+.reveal-d4 { transition-delay: .4s; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(253,252,250,.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(196,185,174,.25);
+}
+
+.header-logo {
+  font-family: var(--serif-en);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: .22em;
+  color: var(--ink);
+}
+
+.header-logo span {
+  display: block;
+  font-size: 8px;
+  letter-spacing: .3em;
+  color: var(--greige-dk);
+  font-weight: 400;
+  margin-top: -2px;
+}
+
+.header-line-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--line);
+  color: #fff;
+  font-family: var(--sans-jp);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  padding: 8px 16px;
+  border-radius: 2px;
+  transition: opacity .2s;
+}
+.header-line-btn:hover { opacity: .85; }
+.header-line-btn svg { flex-shrink: 0; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 72px;
+  position: relative;
+  overflow: hidden;
+  background: var(--off);
+  padding-top: 60px; /* header offset */
+}
+
+/* ★ 写真差し替え: .hero-bg の background-image を施術写真に変更 */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #EDE8E0 0%, #F0EBE3 40%, #E8E0D5 100%);
+}
+
+/* SVG botanical decoration */
+.hero-botanical {
+  position: absolute;
+  top: 80px;
+  right: -20px;
+  width: 260px;
+  opacity: .25;
+  pointer-events: none;
+}
+
+.hero-vertical-text {
+  position: absolute;
+  right: 24px;
+  bottom: 120px;
+  writing-mode: vertical-rl;
+  font-family: var(--serif-en);
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: var(--greige-dk);
+  text-transform: uppercase;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(253,252,250,.75) 0%,
+    rgba(253,252,250,.1) 55%,
+    transparent 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 24px;
+  max-width: 680px;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-family: var(--serif-en);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--greige-dk);
+  border: 1px solid var(--greige);
+  padding: 5px 14px;
+  margin-bottom: 28px;
+  animation: fadeUp .8s .1s both;
+}
+
+.hero-h1 {
+  font-family: var(--serif-en);
+  font-size: clamp(42px, 12vw, 80px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: .04em;
+  margin-bottom: 8px;
+  animation: fadeUp .8s .25s both;
+}
+
+.hero-h1-sub {
+  font-family: var(--serif-jp);
+  font-weight: 200;
+  font-size: clamp(13px, 3.2vw, 18px);
+  color: var(--taupe);
+  letter-spacing: .12em;
+  margin-bottom: 36px;
+  animation: fadeUp .8s .4s both;
+}
+
+.hero-copy {
+  font-family: var(--sans-jp);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--taupe);
+  line-height: 2;
+  max-width: 380px;
+  margin-bottom: 44px;
+  animation: fadeUp .8s .5s both;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  animation: fadeUp .8s .65s both;
+}
+
+.btn-line-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--line);
+  color: #fff;
+  font-family: var(--sans-jp);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: .06em;
+  padding: 15px 30px;
+  border-radius: 2px;
+  transition: opacity .25s, transform .25s;
+}
+.btn-line-lg:hover { opacity: .88; transform: translateY(-1px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--greige);
+  color: var(--taupe);
+  font-family: var(--serif-en);
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: 15px 26px;
+  transition: border-color .2s, color .2s;
+}
+.btn-ghost:hover { border-color: var(--taupe); color: var(--charcoal); }
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: fadeUp .6s 1.2s both;
+}
+.hero-scroll-hint span {
+  font-family: var(--serif-en);
+  font-size: 8px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--greige-dk);
+}
+.scroll-line {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--greige), transparent);
+  animation: scrollPulse 2s infinite;
+}
+
+/* ============================================================
+   MENU
+   ============================================================ */
+.menu-section {
+  background: var(--white);
+  padding: 100px 0;
+}
+
+.menu-inner { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 52px;
+}
+
+@media (max-width: 480px) {
+  .menu-grid { grid-template-columns: 1fr; }
+}
+
+.menu-card {
+  background: var(--off);
+  padding: 36px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: background .3s;
+}
+.menu-card:hover { background: var(--parchment); }
+
+.menu-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--greige);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .4s var(--ease-out);
+}
+.menu-card:hover::before { transform: scaleY(1); }
+
+.menu-card-num {
+  font-family: var(--serif-en);
+  font-size: 11px;
+  letter-spacing: .25em;
+  color: var(--greige);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.menu-card-icon {
+  font-size: 28px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.menu-card h3 {
+  font-family: var(--serif-jp);
+  font-weight: 300;
+  font-size: 20px;
+  letter-spacing: .1em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.menu-card .en-name {
+  font-family: var(--serif-en);
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: var(--greige-dk);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.menu-card p {
+  font-family: var(--sans-jp);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--taupe);
+  line-height: 1.9;
+}
+
+.menu-card .price {
+  margin-top: 20px;
+  font-family: var(--serif-en);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--charcoal);
+  letter-spacing: .05em;
+}
+.menu-card .price small {
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--greige-dk);
+}
+
+/* ============================================================
+   FEATURES
+   ============================================================ */
+.features-section {
+  background: var(--ink);
+  padding: 100px 0;
+  color: var(--parchment);
+  position: relative;
+  overflow: hidden;
+}
+
+.features-section::before {
+  content: 'LUMIÈRE';
+  position: absolute;
+  font-family: var(--serif-en);
+  font-size: 130px;
+  font-weight: 300;
+  color: rgba(255,255,255,.03);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  letter-spacing: .15em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.features-section .section-eyebrow { color: var(--greige); }
+.features-section .section-title { color: #FAF8F5; }
+
+.features-list {
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.feature-item {
+  display: flex;
+  gap: 28px;
+  padding: 32px 0;
+  border-bottom: 1px solid rgba(196,185,174,.15);
+  align-items: flex-start;
+}
+.feature-item:first-child { border-top: 1px solid rgba(196,185,174,.15); }
+
+.feature-num {
+  font-family: var(--serif-en);
+  font-size: 13px;
+  letter-spacing: .15em;
+  color: var(--greige);
+  min-width: 40px;
+  padding-top: 3px;
+}
+
+.feature-body h3 {
+  font-family: var(--serif-jp);
+  font-weight: 300;
+  font-size: 18px;
+  letter-spacing: .08em;
+  color: #FAF8F5;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.feature-body p {
+  font-family: var(--sans-jp);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(237,232,224,.6);
+  line-height: 2;
+}
+
+/* ============================================================
+   STYLE GALLERY
+   ============================================================ */
+.gallery-section {
+  background: var(--white);
+  padding: 100px 0;
+}
+
+.gallery-grid {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 260px 260px;
+  gap: 3px;
+}
+
+@media (max-width: 500px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 240px 180px 180px;
+  }
+  .gallery-main { grid-row: 1; }
+}
+
+/* ★ 写真差し替え: 各 .gallery-cell に <img src="..."> を追加 */
+.gallery-cell {
+  overflow: hidden;
+  position: relative;
+  background: var(--parchment);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-main { grid-row: 1 / 3; }
+
+.gallery-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--greige-dk);
+}
+.gallery-placeholder-icon { font-size: 30px; opacity: .4; }
+.gallery-placeholder-text {
+  font-family: var(--serif-en);
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.gallery-caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 14px 18px;
+  background: linear-gradient(to top, rgba(28,23,21,.55), transparent);
+  color: rgba(255,255,255,.9);
+}
+.gallery-caption h4 {
+  font-family: var(--serif-en);
+  font-size: 13px;
+  letter-spacing: .15em;
+  font-weight: 300;
+}
+.gallery-caption p {
+  font-family: var(--sans-jp);
+  font-size: 10px;
+  font-weight: 300;
+  color: rgba(255,255,255,.65);
+  letter-spacing: .05em;
+}
+
+/* ============================================================
+   FOR WHO
+   ============================================================ */
+.forwho-section {
+  background: var(--off);
+  padding: 100px 0;
+  position: relative;
+}
+
+.forwho-section::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--greige), transparent);
+}
+
+.forwho-list {
+  list-style: none;
+  margin-top: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.forwho-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--parchment);
+}
+.forwho-item:first-child { border-top: 1px solid var(--parchment); }
+
+.forwho-check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--greige);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3px;
+}
+.forwho-check svg { width: 12px; height: 12px; stroke: var(--greige-dk); }
+
+.forwho-item span {
+  font-family: var(--serif-jp);
+  font-weight: 300;
+  font-size: 15px;
+  letter-spacing: .06em;
+  color: var(--charcoal);
+  line-height: 1.7;
+}
+
+.forwho-note {
+  margin-top: 40px;
+  padding: 24px 28px;
+  background: var(--white);
+  border: 1px solid var(--parchment);
+  font-family: var(--sans-jp);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--taupe);
+  line-height: 2;
+  text-align: center;
+}
+
+/* ============================================================
+   CTA
+   ============================================================ */
+.cta-section {
+  background: var(--parchment);
+  padding: 100px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-botanical {
+  position: absolute;
+  bottom: -30px;
+  left: -30px;
+  width: 200px;
+  opacity: .15;
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+
+.cta-botanical-r {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 200px;
+  opacity: .12;
+  pointer-events: none;
+}
+
+.cta-section .section-title { margin-bottom: 16px; }
+
+.cta-sub {
+  font-family: var(--sans-jp);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--taupe);
+  line-height: 2.1;
+  margin-bottom: 44px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-line-xl {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--line);
+  color: #fff;
+  font-family: var(--sans-jp);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  padding: 18px 40px;
+  border-radius: 2px;
+  transition: opacity .25s, transform .3s var(--ease-out);
+  position: relative;
+  z-index: 1;
+}
+.btn-line-xl:hover { opacity: .88; transform: translateY(-2px); }
+
+.cta-guarantee {
+  margin-top: 24px;
+  font-family: var(--serif-en);
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--greige-dk);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-info {
+  margin-top: 52px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(196,185,174,.4);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.info-item {
+  text-align: center;
+}
+.info-item dt {
+  font-family: var(--serif-en);
+  font-size: 9px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--greige-dk);
+  margin-bottom: 6px;
+}
+.info-item dd {
+  font-family: var(--serif-jp);
+  font-weight: 200;
+  font-size: 15px;
+  letter-spacing: .08em;
+  color: var(--charcoal);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--ink);
+  color: rgba(237,232,224,.35);
+  padding: 40px 24px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: var(--serif-en);
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: .3em;
+  color: rgba(237,232,224,.6);
+  margin-bottom: 8px;
+}
+.footer-copy {
+  font-family: var(--serif-en);
+  font-size: 9px;
+  letter-spacing: .15em;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: .4; transform: scaleY(1); }
+  50%       { opacity: 1; transform: scaleY(1.3); }
+}
+
+/* ============================================================
+   RESPONSIVE TWEAKS
+   ============================================================ */
+@media (max-width: 420px) {
+  .hero-h1 { letter-spacing: .02em; }
+  .hero-cta-group { flex-direction: column; }
+  .btn-ghost { display: none; }
+  .cta-info { gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     HEADER
+══════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-logo en">
+    Lumière
+    <span>Hair Salon</span>
+  </div>
+  <!-- ★ LINE URL を実際のものに変更してください -->
+  <a class="header-line-btn" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+    </svg>
+    LINEで予約
+  </a>
+</header>
+
+
+<!-- ══════════════════════════════════════
+     HERO
+     ★ 写真差し替え: .hero-bg に背景画像を設定
+       例: style="background-image:url('salon-hero.jpg');background-size:cover;"
+══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- SVG botanical decoration -->
+  <svg class="hero-botanical" viewBox="0 0 200 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M100 380 C100 380 80 300 60 240 C40 180 20 140 40 80 C60 20 100 10 100 10" stroke="#C4B9AE" stroke-width=".8" fill="none"/>
+    <path d="M100 300 C100 300 60 280 40 250 C20 220 25 190 50 180" stroke="#C4B9AE" stroke-width=".6" fill="none"/>
+    <path d="M100 260 C100 260 140 240 155 210 C170 180 160 155 140 150" stroke="#C4B9AE" stroke-width=".6" fill="none"/>
+    <path d="M100 200 C100 200 65 185 50 155 C35 125 45 100 65 95" stroke="#C4B9AE" stroke-width=".5" fill="none"/>
+    <path d="M100 150 C100 150 130 140 145 115 C158 92 150 72 135 68" stroke="#C4B9AE" stroke-width=".5" fill="none"/>
+    <ellipse cx="40" cy="79" rx="18" ry="10" transform="rotate(-25 40 79)" fill="#C4B9AE" opacity=".3"/>
+    <ellipse cx="50" cy="179" rx="20" ry="11" transform="rotate(-15 50 179)" fill="#C4B9AE" opacity=".25"/>
+    <ellipse cx="155" cy="210" rx="16" ry="9" transform="rotate(20 155 210)" fill="#C4B9AE" opacity=".25"/>
+    <ellipse cx="65" cy="94" rx="14" ry="8" transform="rotate(-30 65 94)" fill="#C4B9AE" opacity=".2"/>
+    <ellipse cx="145" cy="114" rx="15" ry="8" transform="rotate(15 145 114)" fill="#C4B9AE" opacity=".2"/>
+  </svg>
+
+  <div class="hero-overlay"></div>
+  <p class="hero-vertical-text">Hair Salon Tokyo</p>
+
+  <div class="hero-content">
+    <span class="hero-tag">— Hair Salon —</span>
+    <h1 class="hero-h1">Lumière</h1>
+    <p class="hero-h1-sub">はじめての方も、安心して来れる場所</p>
+    <p class="hero-copy">
+      あなたの髪と向き合い、<br>
+      「なりたい」をひとつずつ叶えていく。<br>
+      丁寧なカウンセリングから始まる、<br>
+      あなただけのヘアスタイル。
+    </p>
+    <div class="hero-cta-group">
+      <!-- ★ LINE URL を変更 -->
+      <a class="btn-line-lg" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+        </svg>
+        LINEで無料相談・予約
+      </a>
+      <a class="btn-ghost" href="#menu">Menu ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     MENU
+══════════════════════════════════════ -->
+<section class="menu-section" id="menu">
+  <div class="menu-inner">
+    <span class="section-eyebrow reveal">Menu</span>
+    <h2 class="section-title reveal">メニュー<em> &amp; </em>料金</h2>
+
+    <div class="menu-grid">
+      <div class="menu-card reveal reveal-d1">
+        <span class="menu-card-num">01</span>
+        <span class="menu-card-icon">✂️</span>
+        <h3>カット</h3>
+        <span class="en-name">Cut</span>
+        <p>骨格・毛質・ライフスタイルに合わせてデザインします。再現性の高いスタイルをご提案。</p>
+        <div class="price">¥6,600<small> ~</small></div>
+      </div>
+
+      <div class="menu-card reveal reveal-d2">
+        <span class="menu-card-num">02</span>
+        <span class="menu-card-icon">🎨</span>
+        <h3>カラー</h3>
+        <span class="en-name">Color</span>
+        <p>ダメージを最小限に、透明感のある色みを。グレイカラーにも対応しています。</p>
+        <div class="price">¥8,800<small> ~</small></div>
+      </div>
+
+      <div class="menu-card reveal reveal-d3">
+        <span class="menu-card-num">03</span>
+        <span class="menu-card-icon">〰️</span>
+        <h3>パーマ</h3>
+        <span class="en-name">Perm</span>
+        <p>髪に優しいデジタルパーマ・コールドパーマを取り扱い。ゆるふわからしっかりウェーブまで。</p>
+        <div class="price">¥12,100<small> ~</small></div>
+      </div>
+
+      <div class="menu-card reveal reveal-d4">
+        <span class="menu-card-num">04</span>
+        <span class="menu-card-icon">✨</span>
+        <h3>トリートメント</h3>
+        <span class="en-name">Treatment</span>
+        <p>髪の内部から補修・保湿。ダメージが気になる方、艶感をアップしたい方におすすめです。</p>
+        <div class="price">¥3,300<small> ~</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="thin-rule">
+
+
+<!-- ══════════════════════════════════════
+     FEATURES
+══════════════════════════════════════ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <span class="section-eyebrow reveal">Why Lumière</span>
+    <h2 class="section-title reveal">選ばれる<em> 3 </em>つの理由</h2>
+
+    <div class="features-list">
+      <div class="feature-item reveal reveal-d1">
+        <span class="feature-num">— 01</span>
+        <div class="feature-body">
+          <h3>丁寧なカウンセリング</h3>
+          <p>施術前に必ずお時間を取ります。なりたいイメージ・髪のお悩み・普段のスタイリング習慣まで、しっかりと伺ってからデザインを提案します。「うまく伝えられるか不安」でも大丈夫です。</p>
+        </div>
+      </div>
+
+      <div class="feature-item reveal reveal-d2">
+        <span class="feature-num">— 02</span>
+        <div class="feature-body">
+          <h3>ダメージを最小限にする技術</h3>
+          <p>髪質改善・低ダメージ施術にこだわっています。ブリーチやパーマ後のケアも含めて、長期的に髪が美しくいられるようなプランをご提案します。</p>
+        </div>
+      </div>
+
+      <div class="feature-item reveal reveal-d3">
+        <span class="feature-num">— 03</span>
+        <div class="feature-body">
+          <h3>ひとりひとりに向き合う空間</h3>
+          <p>落ち着いた雰囲気の中、スタイリストが一人ひとりに集中して向き合います。「いつも満足できない」「自分に似合うスタイルが分からない」という方に特に喜んでいただいています。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     STYLE GALLERY
+     ★ 写真差し替え: 各 .gallery-cell 内のプレースホルダーを
+       <img src="style1.jpg" alt="スタイル名"> に置き換えてください
+══════════════════════════════════════ -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <span class="section-eyebrow reveal">Style Gallery</span>
+    <h2 class="section-title reveal">スタイル紹介</h2>
+  </div>
+
+  <div class="container">
+    <div class="gallery-grid">
+      <!-- ★ メイン写真 -->
+      <div class="gallery-cell gallery-main reveal">
+        <div class="gallery-placeholder">
+          <span class="gallery-placeholder-icon">📸</span>
+          <span class="gallery-placeholder-text">Style Photo 01<br>（メイン・縦長推奨）</span>
+        </div>
+        <div class="gallery-caption">
+          <h4>Natural Beige</h4>
+          <p>ハイライト × ベージュカラー</p>
+        </div>
+      </div>
+
+      <!-- ★ サブ写真 2 -->
+      <div class="gallery-cell reveal reveal-d1">
+        <div class="gallery-placeholder">
+          <span class="gallery-placeholder-icon">📸</span>
+          <span class="gallery-placeholder-text">Style Photo 02</span>
+        </div>
+        <div class="gallery-caption">
+          <h4>Loose Wave</h4>
+          <p>デジタルパーマ</p>
+        </div>
+      </div>
+
+      <!-- ★ サブ写真 3 -->
+      <div class="gallery-cell reveal reveal-d2">
+        <div class="gallery-placeholder">
+          <span class="gallery-placeholder-icon">📸</span>
+          <span class="gallery-placeholder-text">Style Photo 03</span>
+        </div>
+        <div class="gallery-caption">
+          <h4>Lob × Ash</h4>
+          <p>カット × アッシュカラー</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FOR WHO
+══════════════════════════════════════ -->
+<section class="forwho-section" id="forwho">
+  <div class="container">
+    <span class="section-eyebrow reveal">For You</span>
+    <h2 class="section-title reveal">こんな方に<em> おすすめ </em>です</h2>
+
+    <ul class="forwho-list">
+      <li class="forwho-item reveal reveal-d1">
+        <div class="forwho-check">
+          <svg viewBox="0 0 12 12" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg>
+        </div>
+        <span>初めての美容室選びで、失敗したくない</span>
+      </li>
+      <li class="forwho-item reveal reveal-d2">
+        <div class="forwho-check">
+          <svg viewBox="0 0 12 12" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg>
+        </div>
+        <span>「似合うスタイル」が分からず、いつも同じになってしまう</span>
+      </li>
+      <li class="forwho-item reveal reveal-d3">
+        <div class="forwho-check">
+          <svg viewBox="0 0 12 12" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg>
+        </div>
+        <span>カラーやパーマで髪が傷みやすく、ケアが悩み</span>
+      </li>
+      <li class="forwho-item reveal reveal-d4">
+        <div class="forwho-check">
+          <svg viewBox="0 0 12 12" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg>
+        </div>
+        <span>急かされず、ゆっくり相談しながら決めたい</span>
+      </li>
+      <li class="forwho-item reveal">
+        <div class="forwho-check">
+          <svg viewBox="0 0 12 12" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg>
+        </div>
+        <span>産後・環境の変化で、ヘアスタイルを見直したい</span>
+      </li>
+    </ul>
+
+    <div class="forwho-note reveal">
+      初めてのご来店でも、<strong>LINEで事前にご相談いただけます。</strong><br>
+      気になることは何でもお気軽にどうぞ。
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     CTA
+══════════════════════════════════════ -->
+<section class="cta-section" id="contact">
+
+  <!-- Decorative botanical -->
+  <svg class="cta-botanical" viewBox="0 0 200 400" fill="none" aria-hidden="true">
+    <path d="M100 380 C100 380 80 300 60 240 C40 180 20 140 40 80 C60 20 100 10 100 10" stroke="#C4B9AE" stroke-width=".8" fill="none"/>
+    <path d="M100 300 C100 300 60 280 40 250 C20 220 25 190 50 180" stroke="#C4B9AE" stroke-width=".6" fill="none"/>
+    <ellipse cx="40" cy="79" rx="18" ry="10" transform="rotate(-25 40 79)" fill="#C4B9AE" opacity=".4"/>
+    <ellipse cx="50" cy="179" rx="20" ry="11" transform="rotate(-15 50 179)" fill="#C4B9AE" opacity=".35"/>
+  </svg>
+  <svg class="cta-botanical-r" viewBox="0 0 200 400" fill="none" aria-hidden="true">
+    <path d="M100 10 C100 10 80 90 60 150 C40 210 20 250 40 310 C60 370 100 380 100 380" stroke="#C4B9AE" stroke-width=".8" fill="none"/>
+    <ellipse cx="40" cy="310" rx="18" ry="10" transform="rotate(25 40 310)" fill="#C4B9AE" opacity=".4"/>
+  </svg>
+
+  <div class="container">
+    <span class="section-eyebrow reveal">Contact</span>
+    <h2 class="section-title reveal">まずは<em> お気軽に </em>ご相談を</h2>
+
+    <p class="cta-sub reveal">
+      予約・料金・髪のお悩みなど、<br>
+      LINEでお気軽にメッセージください。<br>
+      返信は通常24時間以内です。
+    </p>
+
+    <!-- ★ LINE URL を変更 -->
+    <a class="btn-line-xl reveal" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+      </svg>
+      LINEで予約・相談する（無料）
+    </a>
+
+    <p class="cta-guarantee reveal">No hard sell · Free consultation</p>
+
+    <dl class="cta-info reveal">
+      <div class="info-item">
+        <dt>Hours</dt>
+        <dd>10:00 — 20:00</dd>
+      </div>
+      <div class="info-item">
+        <dt>Closed</dt>
+        <dd>毎週火曜日</dd>
+      </div>
+      <div class="info-item">
+        <dt>Location</dt>
+        <dd><!-- ★ 住所を入力 -->東京都 ○○区</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">Lumière</div>
+  <p class="footer-copy">© 2025 Lumière Hair Salon. All rights reserved.</p>
+</footer>
+
+
+<!-- ══════════════════════════════════════
+     JS: Scroll Reveal
+══════════════════════════════════════ -->
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!els.length || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+  els.forEach(function (el) { obs.observe(el); });
+})();
+</script>
+
+</body>
+</html>
